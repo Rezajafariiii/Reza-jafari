@@ -21,6 +21,7 @@
     <nav class="main-nav" aria-label="ناوبری اصلی">
       <a href="#tools">ابزارهای تناسب اندام</a>
       <a href="#workout">برنامه تمرینی</a>
+      <a href="#progress">ثبت پیشرفت</a>
       <a href="#about">درباره فیت‌یار</a>
     </nav>
     <a class="header-cta" href="#tools">شروع کن <span aria-hidden="true">↗</span></a>
@@ -73,7 +74,7 @@
           <div class="form-grid">
             <label class="field">
               <span>سن <small>(سال)</small></span>
-              <input id="age" name="age" type="number" min="15" max="100" placeholder="مثلاً ۲۵" required>
+              <input id="age" name="age" type="number" min="18" max="100" placeholder="مثلاً ۲۵" required>
             </label>
             <label class="field">
               <span>وزن <small>(کیلوگرم)</small></span>
@@ -101,6 +102,29 @@
               </select>
             </label>
             <label class="field field-wide">
+              <span>سابقه تمرین</span>
+              <select id="experience" name="experience">
+                <option value="beginner">تازه‌کار یا بازگشت پس از وقفه</option>
+                <option value="intermediate">حداقل ۶ ماه تمرین منظم</option>
+                <option value="advanced">بیش از ۲ سال تمرین منظم</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>روز تمرین در هفته</span>
+              <select id="training-days" name="trainingDays">
+                <option value="2">۲ روز</option>
+                <option value="3" selected>۳ روز</option>
+                <option value="4">۴ روز</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>محل تمرین</span>
+              <select id="training-place" name="trainingPlace">
+                <option value="gym">باشگاه</option>
+                <option value="home">خانه</option>
+              </select>
+            </label>
+            <label class="field field-wide">
               <span>هدفت چیه؟</span>
               <select id="goal" name="goal">
                 <option value="maintain">حفظ وزن فعلی</option>
@@ -110,7 +134,7 @@
             </label>
           </div>
           <button class="button button-primary calculate-button" type="submit">محاسبه کن <span aria-hidden="true">←</span></button>
-          <p class="form-note"><span aria-hidden="true">🔒</span> اطلاعاتت فقط در همین مرورگر استفاده می‌شود.</p>
+          <p class="form-note"><span aria-hidden="true">🔒</span> اطلاعات فقط در همین مرورگر محاسبه می‌شوند.</p>
         </form>
 
         <div class="results-column" aria-live="polite">
@@ -128,7 +152,7 @@
             <div class="calorie-divider"></div>
             <div class="calorie-foot"><span class="calorie-dot"></span><span>برآورد نگهدارنده: <strong id="maintenance-value">--</strong> کیلوکالری</span></div>
           </div>
-          <p class="disclaimer">این اعداد تخمینی و آموزشی هستند، نه تشخیص پزشکی یا برنامه درمانی. نیاز واقعی بدن ممکن است متفاوت باشد.</p>
+          <p class="disclaimer">BMI و کالری تخمینی‌اند، تشخیص پزشکی نیستند. فرمول‌ها برای بزرگسالان ۱۸+ هستند و BMI ترکیب بدن یا توده عضلانی را نشان نمی‌دهد. نتیجهٔ کالری بر پایهٔ فرمول Mifflin–St Jeor و ضریب فعالیت تخمین زده می‌شود؛ نیاز واقعی می‌تواند متفاوت باشد.</p>
         </div>
       </div>
     </section>
@@ -136,18 +160,75 @@
     <section class="workout-section" id="workout">
       <div class="section-wrap">
         <div class="section-heading">
-          <div><div class="eyebrow">برنامه‌ات را بساز</div><h2>یک هفته، یک شروع تازه</h2></div>
-          <p>برنامه نمونه برای شروع تمرین؛ وزنه و تعداد تکرار را با توان خودت تنظیم کن.</p>
-        </div>
-        <div class="workout-controls" role="group" aria-label="انتخاب برنامه تمرینی">
-          <button class="workout-tab is-active" type="button" data-plan="beginner" aria-pressed="true">شروع از صفر</button>
-          <button class="workout-tab" type="button" data-plan="strength" aria-pressed="false">قدرت و عضله</button>
-          <button class="workout-tab" type="button" data-plan="home" aria-pressed="false">تمرین در خانه</button>
+          <div><div class="eyebrow">برنامه‌ات را بساز</div><h2>برنامه تمرین پیشنهادی تو</h2></div>
+          <p id="workout-summary">مشخصاتت را در فرم بالا وارد کن تا برنامه بر اساس هدف، سابقه و تعداد روز تمرین تنظیم شود.</p>
         </div>
         <div class="workout-grid" id="workout-grid"></div>
-        <p class="workout-note"><span>ⓘ</span> پیش از تمرین گرم کن، فرم صحیح حرکت را یاد بگیر و اگر درد یا بیماری داری با متخصص مشورت کن.</p>
+        <p class="workout-note"><span>ⓘ</span> وزنهٔ تمرین را از روی وزن بدن نمی‌شود تعیین کرد؛ با وزنهٔ سبک و فرم درست شروع کن. در صورت درد، بیماری یا نگرانی پزشکی با متخصص مشورت کن.</p>
       </div>
     </section>
+
+    <section class="progress-section section-wrap" id="progress">
+      <div class="section-heading">
+        <div><div class="eyebrow">مسیرت را ببین</div><h2>دفتر پیشرفت</h2></div>
+        <p>وزن، جلسه‌های انجام‌شده و رکوردها را ثبت کن. سوابق فقط روی همین مرورگر ذخیره می‌شوند.</p>
+      </div>
+      <div class="progress-stats">
+        <article class="progress-stat"><span>آخرین وزن ثبت‌شده</span><strong id="latest-weight">—</strong><small>کیلوگرم</small></article>
+        <article class="progress-stat"><span>جلسه‌های ثبت‌شده</span><strong id="workout-count">۰</strong><small>جلسه</small></article>
+        <article class="progress-stat"><span>بهترین رکورد</span><strong id="best-record">—</strong><small id="best-record-unit">هنوز رکوردی ثبت نشده</small></article>
+      </div>
+      <div class="progress-forms">
+        <form class="progress-card" id="weight-form">
+          <h3>ثبت وزن</h3>
+          <label class="field"><span>وزن امروز (کیلوگرم)</span><input id="progress-weight" name="progress-weight" type="number" min="30" max="300" step="0.1" placeholder="مثلاً ۷۰" required></label>
+          <label class="field"><span>تاریخ</span><input id="weight-date" name="weight-date" type="date" required></label>
+          <button class="button button-primary" type="submit">ذخیره وزن</button>
+        </form>
+        <div class="progress-card">
+          <h3>ثبت جلسه تمرین</h3>
+          <p>فقط بعد از تمام‌کردن تمرین ثبتش کن.</p>
+          <button class="button button-primary" id="log-workout" type="button">جلسه امروز را ثبت کن</button>
+        </div>
+        <form class="progress-card" id="record-form">
+          <h3>ثبت رکورد تمرینی</h3>
+          <label class="field"><span>حرکت</span>
+            <select id="record-exercise" name="record-exercise" required>
+              <option value="squat">اسکوات</option>
+              <option value="push">شنا یا پرس سینه</option>
+              <option value="row">پارویی</option>
+              <option value="hinge">ددلیفت یا خم‌و‌راست‌شدن</option>
+              <option value="bridge">پل باسن</option>
+              <option value="plank">پلانک (ثانیه)</option>
+            </select>
+          </label>
+          <div class="record-inputs">
+            <label class="field" id="record-load-field"><span id="record-load-label">وزنه (کیلوگرم)</span><input id="record-load" name="record-load" type="number" min="0" max="500" step="0.5" value="0" required></label>
+            <label class="field"><span id="record-reps-label">تکرار</span><input id="record-reps" name="record-reps" type="number" min="1" max="10000" value="8" required></label>
+          </div>
+          <button class="button button-primary" type="submit">ذخیره رکورد</button>
+        </form>
+      </div>
+      <div class="progress-history">
+        <article class="history-card"><h3>تاریخچه وزن</h3><ul id="weight-history"></ul></article>
+        <article class="history-card"><h3>جلسه‌های اخیر</h3><ul id="workout-history"></ul></article>
+        <article class="history-card"><h3>رکوردهای اخیر</h3><ul id="record-history"></ul></article>
+      </div>
+      <div class="progress-footer">
+        <p id="progress-message" role="status" aria-live="polite">این اطلاعات به حساب کاربری یا دستگاه دیگری منتقل نمی‌شوند.</p>
+        <button class="text-button" id="clear-progress" type="button">پاک‌کردن همه سوابق</button>
+      </div>
+    </section>
+
+    <dialog class="exercise-dialog" id="exercise-dialog" aria-labelledby="exercise-title">
+      <div class="dialog-header">
+        <div><div class="eyebrow">راهنمای حرکت</div><h2 id="exercise-title"></h2></div>
+        <button class="dialog-close" id="close-exercise" type="button" aria-label="بستن راهنما">×</button>
+      </div>
+      <div class="exercise-illustration" id="exercise-illustration"></div>
+      <ol class="exercise-steps" id="exercise-steps"></ol>
+      <p class="exercise-safety">حرکت را آرام و بدون درد انجام بده؛ این تصویر راهنمای آموزشی است و جای آموزش حضوری را نمی‌گیرد.</p>
+    </dialog>
 
     <section class="closing-section section-wrap" id="about">
       <div class="closing-icon" aria-hidden="true">✦</div>

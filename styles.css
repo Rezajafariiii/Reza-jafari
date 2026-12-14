@@ -116,19 +116,62 @@ h1 span { color: #8dbb3b; }
 
 .workout-section { padding-block: 65px 69px; background: #eef1e8; }
 .workout-section .section-heading { margin-bottom: 19px; }
-.workout-controls { display: flex; gap: 7px; margin-bottom: 18px; }
-.workout-tab { min-height: 36px; padding: 0 16px; border: 1px solid #dfe4d8; border-radius: 6px; background: transparent; color: #747b70; cursor: pointer; font-size: 10px; }
-.workout-tab.is-active { border-color: #1b211a; background: #1b211a; color: #fff; }
 .workout-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 11px; }
 .day-card { min-height: 151px; padding: 16px 15px; border: 1px solid #e3e7dd; border-radius: 9px; background: #fff; }
+.plan-placeholder { grid-column: 1 / -1; min-height: 0; color: #777e74; font-size: 12px; }
 .day-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 13px; }
 .day-name { font-size: 11px; font-weight: 700; }.day-number { color: #a6ac9f; font: 10px "DM Sans", sans-serif; }
 .day-type { display: inline-block; padding: 4px 7px; border-radius: 4px; background: #eff7df; color: #78963d; font-size: 8px; }
 .day-card.is-rest .day-type { background: #f1f2ef; color: #858b81; }
 .day-card ul { margin: 11px 0 0; padding: 0 14px 0 0; color: #747a70; font-size: 9px; line-height: 1.95; }
+.day-card .exercise-row { display: flex; align-items: center; justify-content: space-between; gap: 5px; padding-block: 3px; }
+.exercise-row > span { min-width: 0; }
+.exercise-help { flex: 0 0 auto; padding: 3px 6px; border: 1px solid #e5ebd8; border-radius: 5px; background: #f6f9ef; color: #728b45; cursor: pointer; font-size: 8px; }
+.exercise-help:hover { background: #eaf3d9; }
 .day-card.is-rest p { margin: 10px 0 0; color: #858b81; font-size: 9px; line-height: 1.9; }
 .workout-note { display: flex; gap: 7px; align-items: center; margin: 16px 0 0; color: #82897d; font-size: 9px; }
 .workout-note span { color: #8da94e; font-size: 13px; }
+
+.progress-section { padding-block: 64px 60px; }
+.progress-section .section-heading { margin-bottom: 19px; }
+.progress-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 11px; margin-bottom: 14px; }
+.progress-stat, .progress-card, .history-card { border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+.progress-stat { min-height: 103px; padding: 15px 17px; }
+.progress-stat span, .progress-stat small { display: block; color: #81877d; font-size: 9px; }
+.progress-stat strong { display: inline-block; margin: 8px 5px 2px 0; font: 700 22px "DM Sans", var(--font); }
+.progress-stat small { display: inline-block; }
+.progress-forms { display: grid; grid-template-columns: repeat(3, 1fr); gap: 11px; align-items: stretch; }
+.progress-card { display: flex; flex-direction: column; gap: 12px; padding: 17px; }
+.progress-card h3, .history-card h3 { margin: 0; font-size: 12px; }
+.progress-card > p { margin: -4px 0 3px; color: var(--muted); font-size: 10px; line-height: 1.8; }
+.progress-card .field { font-size: 9px; }
+.progress-card .field input, .progress-card .field select { height: 38px; }
+.progress-card .button { min-height: 39px; margin-top: auto; font-size: 10px; }
+.record-inputs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.record-inputs [hidden] { display: none; }
+.progress-history { display: grid; grid-template-columns: repeat(3, 1fr); gap: 11px; margin-top: 12px; }
+.history-card { padding: 15px 17px; }
+.history-card ul { display: flex; flex-direction: column; gap: 8px; margin: 12px 0 0; padding: 0; list-style: none; }
+.history-card li { color: #71786e; font-size: 9px; line-height: 1.7; }
+.history-card .history-empty { color: #a1a69d; }
+.progress-footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 12px; }
+.progress-footer p { margin: 0; color: #8b9187; font-size: 9px; }
+.text-button { padding: 6px 0; border: 0; background: transparent; color: #8e6e62; cursor: pointer; font-size: 9px; }
+.text-button:hover { color: #6a3d32; text-decoration: underline; }
+.exercise-dialog { width: min(460px, calc(100% - 28px)); max-height: min(90vh, 680px); padding: 23px; border: 1px solid #e3e8da; border-radius: 14px; background: #fff; color: var(--ink); }
+.exercise-dialog::backdrop { background: #111811a8; backdrop-filter: blur(3px); }
+.dialog-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.dialog-header h2 { margin: 5px 0 0; font-size: 20px; }
+.dialog-close { width: 34px; height: 34px; border: 1px solid #e8ebe3; border-radius: 8px; background: #f7f8f3; color: #52594f; cursor: pointer; font-size: 22px; line-height: 1; }
+.exercise-illustration { margin: 19px 0 12px; padding: 8px; border-radius: 10px; background: #f3f7ea; }
+.exercise-illustration svg { display: block; width: 100%; height: auto; }
+.guide-floor { stroke: #b6c59c; stroke-width: 3; stroke-linecap: round; }
+.guide-head { fill: #c8fa57; stroke: #3c4930; stroke-width: 3; }
+.guide-body { fill: none; stroke: #35422a; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+.guide-arrow { fill: none; stroke: #8bb73c; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.exercise-steps { margin: 12px 0 0; padding-right: 22px; color: #5f665c; font-size: 11px; line-height: 2; }
+.exercise-steps li { padding-right: 3px; margin-bottom: 4px; }
+.exercise-safety { margin: 12px 0 0; color: #8b9187; font-size: 9px; line-height: 1.8; }
 
 .closing-section { min-height: 205px; display: flex; align-items: center; gap: 22px; }
 .closing-icon { width: 53px; height: 53px; flex: 0 0 auto; display: grid; place-items: center; border-radius: 14px; background: var(--green); font-size: 22px; }
@@ -142,6 +185,7 @@ h1 span { color: #8dbb3b; }
 @media (max-width: 850px) {
   .main-nav { gap: 17px; }.hero { gap: 20px; }.hero-visual { height: 370px; }
   .tool-layout { grid-template-columns: 1fr 1fr; }.workout-grid { grid-template-columns: repeat(2, 1fr); }
+  .progress-forms, .progress-history { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 640px) {
   .section-wrap, .site-header { width: min(100% - 32px, 480px); }
@@ -152,9 +196,15 @@ h1 span { color: #8dbb3b; }
   .section-heading { align-items: flex-start; flex-direction: column; gap: 8px; }.section-heading h2 { font-size: 24px; }
   .tools-section { padding-block: 36px 55px; }.tool-layout { grid-template-columns: 1fr; }.calculator-card { padding: 21px 17px 17px; }
   .form-grid { gap: 12px 9px; }.results-column { gap: 10px; }.result-card { padding: 16px; }
-  .workout-section { padding-block: 48px; }.workout-controls { overflow-x: auto; padding-bottom: 3px; }.workout-tab { white-space: nowrap; }
-  .workout-grid { grid-template-columns: 1fr 1fr; gap: 8px; }.day-card { padding: 13px 11px; }
+  .workout-section { padding-block: 48px; }
+  .workout-grid { grid-template-columns: 1fr 1fr; gap: 8px; }.day-card { padding: 13px 9px; }.day-card ul { padding-right: 11px; font-size: 8px; }
+  .exercise-row { align-items: flex-start !important; }.exercise-help { padding: 3px 4px; }
   .workout-note { align-items: flex-start; line-height: 1.8; }
+  .progress-section { padding-block: 46px; }.progress-stats { gap: 7px; }.progress-stat { min-height: 92px; padding: 11px 9px; }
+  .progress-stat span { font-size: 8px; }.progress-stat strong { margin-right: 0; font-size: 18px; }
+  .progress-forms, .progress-history { grid-template-columns: 1fr; }.progress-card, .history-card { padding: 15px; }
+  .progress-footer { align-items: flex-start; flex-direction: column; gap: 4px; }
+  .exercise-dialog { padding: 18px; }.exercise-steps { font-size: 10px; }
   .closing-section { min-height: 190px; gap: 13px; flex-wrap: wrap; padding-block: 30px; }
   .closing-icon { width: 43px; height: 43px; }.closing-section h2 { font-size: 21px; }.closing-section p { max-width: 240px; line-height: 1.8; }
   .button-dark { margin-right: 56px; }.site-footer { flex-wrap: wrap; gap: 5px; padding-block: 16px; }.site-footer > span { width: 100%; }
