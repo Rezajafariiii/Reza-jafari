@@ -118,7 +118,6 @@ h1 span { color: #8dbb3b; }
 .workout-section .section-heading { margin-bottom: 19px; }
 .workout-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 11px; }
 .day-card { min-height: 151px; padding: 16px 15px; border: 1px solid #e3e7dd; border-radius: 9px; background: #fff; }
-.plan-placeholder { grid-column: 1 / -1; min-height: 0; color: #777e74; font-size: 12px; }
 .day-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 13px; }
 .day-name { font-size: 11px; font-weight: 700; }.day-number { color: #a6ac9f; font: 10px "DM Sans", sans-serif; }
 .day-type { display: inline-block; padding: 4px 7px; border-radius: 4px; background: #eff7df; color: #78963d; font-size: 8px; }

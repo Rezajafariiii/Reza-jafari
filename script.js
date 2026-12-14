@@ -100,12 +100,11 @@ function movementSet(profile) {
 }
 
 function renderWorkout(profile) {
+  const isPreview = !profile;
   if (!profile) {
-    const prompt = document.createElement("article");
-    prompt.className = "day-card plan-placeholder";
-    prompt.textContent = "مشخصاتت را در فرم بالا وارد کن و «محاسبه کن» را بزن تا برنامهٔ هفتگی پیشنهادی ساخته شود.";
-    workoutGrid.replaceChildren(prompt);
-    return;
+    profile = { age: 25, goal: "maintain", experience: "beginner", days: 3, place: "home" };
+    document.querySelector("#workout-summary").textContent =
+      "نمونهٔ شروع برای تازه‌کارها · ۳ روز در هفته · تمرین در خانه. برای ساخت برنامهٔ شخصی‌تر، مشخصاتت را در فرم بالا وارد کن.";
   }
 
   const requestedDays = profile.days;
@@ -116,8 +115,10 @@ function renderWorkout(profile) {
   const daysNote = days < requestedDays ? ` برای شروع، تعداد جلسات از ${requestedDays} به ${days} روز تعدیل شد.` : "";
   const goalLabel = { lose: "کاهش وزن تدریجی", gain: "افزایش عضله و وزن تدریجی", maintain: "حفظ وزن و آمادگی" }[profile.goal];
   const experienceLabel = { beginner: "تازه‌کار", intermediate: "متوسط", advanced: "باتجربه" }[profile.experience];
-  document.querySelector("#workout-summary").textContent =
-    `${goalLabel} · سن ${profile.age.toLocaleString("fa-IR")} · سطح ${experienceLabel} · ${days.toLocaleString("fa-IR")} روز در هفته · ${profile.place === "home" ? "خانه" : "باشگاه"}.${ageNote}${daysNote} وزن برای تخمین‌های بدنی استفاده می‌شود، نه تعیین وزنهٔ تمرین.`;
+  if (!isPreview) {
+    document.querySelector("#workout-summary").textContent =
+      `${goalLabel} · سن ${profile.age.toLocaleString("fa-IR")} · سطح ${experienceLabel} · ${days.toLocaleString("fa-IR")} روز در هفته · ${profile.place === "home" ? "خانه" : "باشگاه"}.${ageNote}${daysNote} وزن برای تخمین‌های بدنی استفاده می‌شود، نه تعیین وزنهٔ تمرین.`;
+  }
 
   const plan = weekdays.map((day, index) => {
     const sessionIndex = trainingDays.indexOf(index);
